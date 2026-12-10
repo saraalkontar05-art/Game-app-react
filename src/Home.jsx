@@ -48,7 +48,8 @@ function Home(){
     }
 
 
-    const[showWelcome, satShowWelocme] = useState(true)
+    const[showWelcome, setShowWelocme] = useState(true);
+
 
     return(
         <Container fluid className="text-white" style={{ background:`linear-gradient(rgba(0,0,0,${islight? 0 : 0.5}),rgba(0,0,0,${islight? 0 : 0.5})),url(${images[indexImg].src})`,backgroundPosition:"center", backgroundSize:"cover", backgroundRepeat:"no-repeat", padding:"1rem" }} >
@@ -63,7 +64,9 @@ function Home(){
                         <div className="text-center">
                             <Nav className="mt-3">
                             <Nav.Link className="fw-bold text-white">Home</Nav.Link>
-                            <Nav.Link className="fw-bold text-white">Play</Nav.Link>
+                            <Nav.Link 
+                            onClick={() => setShowWelocme(false)}
+                            className="fw-bold text-white">Play</Nav.Link>
                             <Nav.Link className="fw-bold text-white">Leadcrboard</Nav.Link>
                             <Nav.Link onClick={darkMode} className="fw-bold text-white">{islight? "Dark" : "Light"}</Nav.Link>
                             <label htmlFor="">
@@ -82,6 +85,8 @@ function Home(){
                 islight={islight}
                 darkMode={darkMode}                
                 /> : <Game/>}
+
+                
             </Container>
         </Container>
     )
