@@ -1,8 +1,40 @@
 .bg-navbar{
-    background-color: rgba(205, 202, 202, 0.25) ;
+    background-color: rgba(71, 69, 69, 0.25) ;
     backdrop-filter: blur(12px) ;
-    -webkit-backdrop-filter: blur(12px);
     border-radius: 15px;
     padding: 1rem;
 
+}
+
+.box{
+    background-color:rgb(243, 225, 194);
+    padding: 1rem ;  
+    text-align: center;
+    position: relative;  
+}
+
+.active{
+    background-color: rgb(190, 135, 243);
+    transform: translateY(-5px);
+    box-shadow: 2px 2px 5px purple;
+    border:0.5px solid purple;
+    border-radius: 5px;
+}
+.chickBox{
+    background-color: #fff;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    position: absolute;
+    top: 7px;
+    right: 7px;
+}
+.checked{
+    background-color: red;
+}
+.can-click{
+    cursor: pointer;
+}
+.cannot{
+    cursor:not-allowed;
 }

@@ -4,19 +4,9 @@ import { Next } from "react-bootstrap/esm/PageItem";
 import {FaArrowLeft, FaArrowRight} from "react-icons/fa";
 
 
-function Welcome({NextImage , PrevImage, islight, darkMode}){
-
-    const[userInfo, setUserInfo] = useState({
-        name : "Sara",
-        defficulty : "normal",
-        time : 10
-    });
-
-     const[userSave, setUserSave] = useState({
-        name : "Sara",
-        defficulty : "normal",
-        time : 10
-    });
+function Welcome({NextImage , PrevImage, islight, darkMode, userInfo,
+    setUserInfo, userSave, setUserSave, themeColor, setThemeColor
+}){
 
     function SaveInfo(){
         setUserSave({...userInfo})
@@ -26,7 +16,7 @@ function Welcome({NextImage , PrevImage, islight, darkMode}){
     return(
         <Row className="mt-5">
             <Col md={6}>
-             <div className="color-change" style={{height:"300px",border:"1.5px solid #c8a2c8" ,borderRadius:"15px", padding:"1rem"}}>
+             <div className="bg-navbar" style={{height:"300px",border:"1.5px solid #c8a2c8",borderColor: themeColor ,borderRadius:"15px", padding:"1rem"}}>
                 <h5>Welcome</h5>
                 <hr  style={{color:"#c8a2c8"}}/>
                 <h4>Hello, {userSave.name}👋</h4>
@@ -34,19 +24,18 @@ function Welcome({NextImage , PrevImage, islight, darkMode}){
                 <p>Stay sharp. Keep practicing. __Unknown</p>
                     <button
                     onClick={PrevImage}
-                    className="me-4 bg-change 
-                    border-0 rounded-2 p-1 text-white"
-                    style={{backgroundColor:"#c8a2c8"}}><FaArrowLeft/> Background</button>
+                    className="me-4 border-0 rounded-2 p-1 text-white"
+                    style={{backgroundColor: themeColor}}><FaArrowLeft/> Background</button>
                     <button
                     onClick={NextImage}
-                    className="bg-change border-0 rounded-2 p-1 text-white" style={{backgroundColor:"#c8a2c8"}}>Background <FaArrowRight/></button>
+                    className="border-0 rounded-2 p-1 text-white" style={{backgroundColor: themeColor}}>Background <FaArrowRight/></button>
              </div>
             </Col>
 
             <Col md={6} >
-             <div className="color-change mt-4 mt-md-0" style={{height:"300px",border:"1.5px solid #c8a2c8" ,borderRadius:"15px", padding:"1rem"}}>
+             <div className="mt-4 mt-md-0 bg-navbar" style={{height:"300px",border:"1.5px solid #c8a2c8",borderColor: themeColor ,borderRadius:"15px", padding:"1rem"}}>
                 <h5>Profile & Settings</h5>
-                <hr  style={{color:"#c8a2c8"}}/>
+                <hr  style={{color: themeColor}}/>
                 <div className="row">
                     <div className="col-6 d-flex flex-column gap-2">
                         <label htmlFor="">Name</label>
@@ -75,9 +64,9 @@ function Welcome({NextImage , PrevImage, islight, darkMode}){
                 </div>
                 <button
                     onClick={SaveInfo}
-                    className="mt-4 bg-change 
+                    className="mt-4
                     border-0 rounded-2 py-1 px-2 text-white"
-                    style={{backgroundColor:"#c8a2c8"}}
+                    style={{backgroundColor: themeColor}}
                 >Save</button>
              </div>            
             </Col>
